@@ -1,0 +1,13 @@
+{
+  "name": "subject-register",
+  "private": true,
+  "description": "One 32-bit pattern, every interpretation. Study instrument for CS:APP Chapter 2.",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "npx playwright test",
+    "serve": "python -m http.server -d web 8000"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

@@ -1,2 +1,24 @@
-specs/
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Source book text (copyrighted reference, not part of repo)
 CSAPP_Markdown/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+trace/
+
