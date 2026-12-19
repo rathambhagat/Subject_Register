@@ -13,6 +13,6 @@ All functions are pure: no I/O, standard library only.
 
 from __future__ import annotations
 
-from . import bits, extend, intmath, ieee754, toyfloat, pitfalls
+from . import bits, extend, ieee754, intmath, pitfalls, toyfloat
 
-__all__ = ["bits", "extend", "intmath", "ieee754", "toyfloat", "pitfalls"]
+__all__ = ["bits", "extend", "ieee754", "intmath", "pitfalls", "toyfloat"]

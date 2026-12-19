@@ -11,10 +11,9 @@ from __future__ import annotations
 import json
 import math
 import os
-import struct
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from oracle import bits, extend, intmath, ieee754, toyfloat, pitfalls
+from oracle import bits, extend, ieee754, intmath, pitfalls, toyfloat
 
 FIXTURES_PATH = os.path.join(os.path.dirname(__file__), "..", "web", "fixtures", "fixtures.json")
 
@@ -90,9 +89,9 @@ def build() -> dict:
 
     # --- §2.4 IEEE 754 ---
     ieee_examples = [
-        {"decimal": "12345.0", "hex": "0x%08X" % ieee754.encode_single("12345.0"), "src": "§p.155"},
-        {"decimal": "3510593.0", "hex": "0x%08X" % ieee754.encode_single("3510593.0"), "src": "§p.155, PP2.48"},
-        {"decimal": "0.1", "hex": "0x%08X" % ieee754.encode_single("0.1"), "src": "§2.4.2"},
+        {"decimal": "12345.0", "hex": "0x{:08X}".format(ieee754.encode_single("12345.0")), "src": "§p.155"},
+        {"decimal": "3510593.0", "hex": "0x{:08X}".format(ieee754.encode_single("3510593.0")), "src": "§p.155, PP2.48"},
+        {"decimal": "0.1", "hex": "0x{:08X}".format(ieee754.encode_single("0.1")), "src": "§2.4.2"},
     ]
     ieee_decode = [
         {"hex": "0x4640E400", "out": ieee754.decode_single(0x4640E400), "src": "§p.155"},
@@ -140,7 +139,7 @@ def build() -> dict:
         decoded = toyfloat.decode(candidate, k=3, n=2, bias=3)
         toy_6bit.append({
             "bits": candidate,
-            "hex": "0x%02X" % candidate,
+            "hex": f"0x{candidate:02X}",
             "decoded": {k_: (None if v is None or (isinstance(v, float) and v != v)
                            else ("Infinity" if v == float("inf") else
                                  "-Infinity" if v == float("-inf") else v))
@@ -151,7 +150,7 @@ def build() -> dict:
         decoded = toyfloat.decode(candidate, k=4, n=3, bias=7)
         toy_8bit.append({
             "bits": candidate,
-            "hex": "0x%02X" % candidate,
+            "hex": f"0x{candidate:02X}",
             "decoded": {k_: (None if v is None or (isinstance(v, float) and v != v)
                              else ("Infinity" if v == float("inf") else
                                    "-Infinity" if v == float("-inf") else v))
@@ -168,7 +167,7 @@ def build() -> dict:
 
     return {
         "meta": {
-            "generated": datetime.now(timezone.utc).isoformat(),
+            "generated": datetime.now(UTC).isoformat(),
             "oracle_version": "1.0.0",
         },
         "B2U_4": b2u_4,

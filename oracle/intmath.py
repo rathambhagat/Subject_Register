@@ -5,7 +5,7 @@ Pure functions; no I/O. Relies on oracle.bits for encoding conversions.
 
 from __future__ import annotations
 
-from .bits import T2U_w, U2T_w, TMin_w, TMax_w
+from .bits import T2U_w, U2T_w
 
 
 def uadd_w(x: int, y: int, w: int) -> int:
@@ -27,8 +27,6 @@ def tadd_w(x: int, y: int, w: int) -> int:
 
 def tadd_overflow(x: int, y: int, w: int) -> bool:
     """Two's-complement overflow: same-sign operands, differing-sign result."""
-    if x == TMin_w(w) or y == TMin_w(w):
-        return True  # conservative: TMin involvement risks overflow
     s = tadd_w(x, y, w)
     same_sign = (x ^ y) >= 0
     result_differs = (x ^ s) < 0
@@ -54,7 +52,7 @@ def uneg_w(u: int, w: int) -> int:
 
 def tneg_w(x: int, w: int) -> int:
     """Two's-complement negation: -x mod 2^w (Equation 2.12/2.15)."""
-    return U2T_w(T2U_w(-x, w) if x >= 0 else T2U_w(x, w) ^ UMax_w(w) ^ 1, w) if False else U2T_w((-T2U_w(x, w)) & ((1 << w) - 1), w)
+    return U2T_w((-T2U_w(x, w)) & ((1 << w) - 1), w)
 
 
 def ushr_w(x: int, y: int, w: int) -> int:

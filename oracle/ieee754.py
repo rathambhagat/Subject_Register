@@ -45,6 +45,16 @@ def encode(decimal_str: str, name: str) -> int:
     return int.from_bytes(packed, "big")
 
 
+def f32(x: float) -> float:
+    """Round a Python double to IEEE 754 single-precision (float32)."""
+    return struct.unpack(">f", struct.pack(">f", x))[0]
+
+
+def f64(x: float) -> float:
+    """Identity for double-precision (keeps intent explicit)."""
+    return float(x)
+
+
 def decode_single(bits32: int) -> dict:
     """Decode 32-bit IEEE 754 single-precision bits into fields (CS:APP Fig. 2.36)."""
     return decode(bits32, SINGLE)
@@ -60,7 +70,7 @@ def decode(bits: int, name: str) -> dict:
     exp_bits = fmt["exp_bits"]
     frac_bits = fmt["frac_bits"]
     bias = fmt["bias"]
-    total = 1 + exp_bits + frac_bits
+    1 + exp_bits + frac_bits
 
     sign = (bits >> (exp_bits + frac_bits)) & 1
     exp = (bits >> frac_bits) & ((1 << exp_bits) - 1)
