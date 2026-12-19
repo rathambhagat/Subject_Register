@@ -1,8 +1,8 @@
 /* F-01 — Number Base (§2.1.1). Hex/binary/decimal synchronized + power-of-2 table. */
 
 import { store } from "../store.js";
-import { bits32FromBytes, bytesFromBits32, bitArrayFromInt, hexFromBits32, bitArrayFromInt as bitsFromInt } from "../store.js";
-import { B2U, B2T } from "../lib/bits.js";
+import { bits32FromBytes, bytesFromBits32, bitArrayFromInt } from "../store.js";
+import { hexFromBits32, bits32FromHex, B2T } from "../lib/bits.js";
 
 const HEX_DIGITS = "0123456789ABCDEF";
 
@@ -10,8 +10,6 @@ export const lens = {
   mount(rootEl) {
     buildReference(rootEl);
     wireInputs();
-    // initialize subject to default if store is empty
-    if (store.bits.every(b => b === 0)) store.setSubject(bytesFromBits32(0x00003039));
   },
   setSubject(bits) {
     const v = bits32FromBytes(bits);
@@ -40,9 +38,10 @@ function buildReference(rootEl) {
   for (let n = 0; n < 32; n++) {
     const tr = document.createElement("tr");
     tr.dataset.n = String(n);
+    const powVal = 2 ** n;
     const tdN = document.createElement("td"); tdN.textContent = String(n);
-    const tdH = document.createElement("td"); tdH.textContent = "0x" + (1 << n).toString(16).toUpperCase().padStart(8, "0");
-    const tdD = document.createElement("td"); tdD.textContent = String(1 << n);
+    const tdH = document.createElement("td"); tdH.textContent = "0x" + powVal.toString(16).toUpperCase().padStart(8, "0");
+    const tdD = document.createElement("td"); tdD.textContent = String(powVal);
     tr.append(tdN, tdH, tdD);
     tbody.appendChild(tr);
   }
@@ -52,8 +51,6 @@ function buildReference(rootEl) {
   // Hex digit table
   const hx = document.createElement("table");
   hx.className = "ref hex-table";
-  const rows = [];
-  for (let d = 0; d < 16; d++) rows.push(d);
   const hxbody = document.createElement("tbody");
   // two rows of 8
   for (let r = 0; r < 2; r++) {
@@ -109,7 +106,6 @@ function renderPowTable(v) {
   const signBit = !!(v & 0x80000000);
   document.querySelectorAll("#f01 .pow-table tbody tr").forEach(tr => {
     const n = Number(tr.dataset.n);
-    const bitIsSet = !!(v & (1 << (31 - n)));
     tr.classList.toggle("signbit", n === 31 && signBit);
   });
 }

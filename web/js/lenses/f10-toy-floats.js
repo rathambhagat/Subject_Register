@@ -21,12 +21,13 @@ function buildUI(rootEl) {
   ctrl.className = "toy-controls";
   const lbl = document.createElement("label"); lbl.textContent = "format";
   const sel = document.createElement("select");
+  sel.id = "f10-sel";
   ["6-bit", "8-bit"].forEach(f => {
     const o = document.createElement("option"); o.value = f; o.textContent = f; sel.appendChild(o);
   });
   sel.value = lens.format;
   const hxLabel = document.createElement("label"); hxLabel.textContent = "hex";
-  const hx = document.createElement("input"); hx.id = "f10-hex"; hx.className = "field"; hx.placeholder = "0x0B";
+  const hx = document.createElement("input"); hx.id = "f10-hex"; hx.className = "field"; hx.placeholder = "0x0B"; hx.value = "0x0B";
   ctrl.append(lbl, sel, hxLabel, hx);
   rootEl.appendChild(ctrl);
 

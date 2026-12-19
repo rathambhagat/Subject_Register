@@ -12,7 +12,6 @@ export const lens = {
     wireInputs();
     // segment colors for the shared 32-bit bit row: sign(0), exp(1-8), frac(9-31)
     setSegmentsFor(document.getElementById("f09-bitrow"), [{ start: 0, end: 1, cls: "seg-sign" }, { start: 1, end: 9, cls: "seg-exp" }, { start: 9, end: 32, cls: "seg-frac" }]);
-    if (store.bits.every(b => b === 0)) store.setSubject(bytesFromBits32(0x3dcccccd)); // default 0.1
     render();
   },
   setSubject(bits) {
@@ -106,7 +105,7 @@ function render() {
   const v = bits32FromBytes(bytes);
   const dec = $("f09-dec");
   const hex = $("f09-hex");
-  if (dec.dataset.active !== "1") dec.value = String(new DataView(new ArrayBuffer(4)).setUint32(0, v, false) && readFloat(v));
+  if (dec.dataset.active !== "1") dec.value = String(readFloat(v));
   if (hex.dataset.active !== "1") hex.value = "0x" + v.toString(16).toUpperCase().padStart(8, "0");
 
   const d = decodeSingle(v);
@@ -117,7 +116,7 @@ function render() {
     ["exponent e", d.exp_field + (d.exp_field !== null ? "  (biased)" : "")],
     ["fraction f", d.frac_field !== null ? d.frac_field.toString(2).padStart(23, "0") : "—"],
     ["E = e − 127", d.E !== null ? d.E : "—"],
-    ["M = 1 + f", d.M !== null ? d.M.toString().slice(0, 16) : "—"],
+    ["M = 1 + f", d.M !== null ? d.M.toString() : "—"],
     ["V = (−1)^s × M × 2^E", d.V !== null && d.V === d.V ? d.V.toString() : (d.V || "—")],
     ["category", d.category],
   ];

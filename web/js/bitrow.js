@@ -2,10 +2,9 @@
    32 bits, grouped in nibbles, indexed every 4th bit.
    Hovering a bit focuses that index across all panels via the store. */
 
-import { store } from "../store.js";
+import { store } from "./store.js";
 
 const WIDTH = 32;
-
 const controllers = new WeakMap();
 
 export function mountBitrow(rootEl) {
@@ -25,6 +24,7 @@ export function mountBitrow(rootEl) {
       bit.dataset.index = String(index);
       bit.addEventListener("mouseenter", () => store.focusBit(index));
       bit.addEventListener("mouseleave", () => store.focusNone());
+      bit.addEventListener("click", () => store.focusBit(index));
       nb.appendChild(bit);
     }
     rootEl.appendChild(nb);
@@ -37,32 +37,28 @@ export function mountBitrow(rootEl) {
     if (indexEl) indexEl.appendChild(lab);
   }
 
-  let segments = []; // per-instance [{start, end, cls}]
+  let segments = [];
 
-  render();
-  store.subscribe({ setSubject: render, highlight: render });
-
-  function bitElem(index) {
-    return rootEl.children[Math.floor(index / 4)].children[index % 4];
-  }
-
-  function render() {
+  const render = () => {
     const bytes = store.bits;
     const focused = store.focusedBit;
     const hb = store.highlightedByte;
     for (let i = 0; i < WIDTH; i++) {
       const byte = Math.floor(i / 8);
-      const within = i % 8;
-      const on = !!(bytes[byte] & (1 << (7 - within)));
+      const on = !!(bytes[byte] & (1 << (7 - (i % 8))));
       let cls = "bit";
       if (on) cls += " on";
       if (i === focused) cls += " focused";
       if (hb >= 0 && Math.floor(i / 8) === hb) cls += " bytehl";
       const seg = segments.find(s => i >= s.start && i < s.end);
       if (seg) cls += " " + seg.cls;
-      rootEl.children[Math.floor(i / 4)].children[i % 4].className = cls;
+      const b = rootEl.children[Math.floor(i / 4)].children[i % 4];
+      if (b) b.className = cls;
     }
-  }
+  };
+
+  render();
+  store.subscribe({ setSubject: render, highlight: render });
 
   const ctrl = {
     setSegments(segs) {

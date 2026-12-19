@@ -19,27 +19,22 @@ const PANELS = [
 ];
 
 function main() {
-  // mount the signature bit row on participating panels
   PANELS.forEach(p => {
     if (p.bitrow) {
       const el = document.getElementById(p.id + "-bitrow");
       if (el) mountBitrow(el);
     }
   });
-
-  // mount each lens into its content area and subscribe to the store
   PANELS.forEach(p => {
     const root = document.getElementById(p.id + "-content");
     if (root) {
-      p.lens.mount(root);
       store.subscribe(p.lens);
+      p.lens.mount(root);
     }
   });
-
-  // initialize the shared subject to the v1 default (12,345 = 0x00003039)
   if (store.bits.every(b => b === 0)) {
     store.setSubject(new Uint8Array([0x00, 0x00, 0x30, 0x39]));
   }
 }
 
-document.addEventListener("DOMContentLoaded", main);
+main();

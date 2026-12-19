@@ -3,10 +3,13 @@
 import { store } from "../store.js";
 import { bits32FromBytes, bytesFromBits32 } from "../store.js";
 
+let mountRoot = null;
+
 export const lens = {
   endian: "LE",
   width: 32,
   mount(rootEl) {
+    mountRoot = rootEl;
     buildUI(rootEl);
     wireControls();
     render();
@@ -46,6 +49,7 @@ function buildUI(rootEl) {
 function endianPanel(name, which) {
   const div = document.createElement("div");
   div.className = "endian";
+  div.dataset.endian = which;
   const lab = document.createElement("div");
   lab.className = "label";
   lab.textContent = name;
@@ -105,8 +109,8 @@ function render() {
     beBytes.push(bytes8[i]);              // MSB first
   }
 
-  fillStrip(rootEl._le, leBytes, width);
-  fillStrip(rootEl._be, beBytes, width);
+  fillStrip(mountRoot._le, leBytes, width);
+  fillStrip(mountRoot._be, beBytes, width);
 
   // interpretation cards
   const f32 = new DataView(new ArrayBuffer(4));
@@ -114,9 +118,9 @@ function render() {
   const fval = f32.getFloat32(0, false);
   const ptr = width === 64 ? "0x00000000" + hex8(bytes) : hex8(bytes);
 
-  setCard(rootEl._cards.int, "0x" + v.toString(16).padStart(8, "0"));
-  setCard(rootEl._cards.float, fval.toString());
-  setCard(rootEl._cards.ptr, ptr);
+  setCard(mountRoot._cards.int, "0x" + v.toString(16).padStart(8, "0"));
+  setCard(mountRoot._cards.float, fval.toString());
+  setCard(mountRoot._cards.ptr, ptr);
 }
 
 function fillStrip(panel, bytes, width) {

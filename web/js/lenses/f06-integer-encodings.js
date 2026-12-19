@@ -68,7 +68,7 @@ function render() {
   const weights = [];
   for (let i = 0; i < 32; i++) {
     const bitIndexFromLSB = 31 - i; // bit i (MSB-first) has weight 2^(31-i)
-    weights.push(1 << bitIndexFromLSB);
+    weights.push(2 ** bitIndexFromLSB);
   }
   const weightRow = $("f06-weights");
   weightRow.innerHTML = "";
@@ -129,7 +129,7 @@ function barChart(bits, twoComp) {
   for (let i = 0; i < 32; i++) {
     if (bits[i]) {
       const lsbIndex = 31 - i;
-      setBits.push({ i, weight: 1 << lsbIndex, signBit: i === 0 });
+      setBits.push({ i, weight: 2 ** lsbIndex, signBit: i === 0 });
     }
   }
   if (setBits.length === 0) return svg;
