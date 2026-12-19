@@ -1,0 +1,54 @@
+/* F-15 Classic Pitfalls Gallery panel specifics (satellite) */
+
+.pitfalls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pitfall-card {
+  border: 1px solid var(--rule);
+  padding: 20px 24px;
+  background: var(--paper-edge);
+}
+
+.pitfall-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  margin: 8px 0;
+  overflow: auto;
+}
+
+.pitfall-actual {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.pitfall-why {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 8px 0;
+}
+
+.pitfall-fix {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-top: 8px;
+}
+
+.pitfall-aha {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}

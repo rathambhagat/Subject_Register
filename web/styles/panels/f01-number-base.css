@@ -1,0 +1,40 @@
+/* F-01 Number Base panel specifics */
+
+.pow-table {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+}
+
+.pow-table th, .pow-table td {
+  border: 1px solid var(--rule);
+  padding: 2px 4px;
+  text-align: right;
+}
+
+.pow-table th:first-child, .pow-table td:first-child { text-align: left; }
+.pow-table .signbit { color: var(--accent); }
+
+.hex-table {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+}
+
+.hex-table th, .hex-table td {
+  border: 1px solid var(--rule);
+  padding: 2px 6px;
+  text-align: center;
+}
+
+.worked {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+  white-space: pre-wrap;
+}

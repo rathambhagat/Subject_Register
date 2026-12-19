@@ -1,0 +1,73 @@
+/* F-09 IEEE 754 Studio panel specifics */
+
+.color-sign { color: var(--ink); }
+.color-exp { color: var(--ink-muted); }
+.color-frac { color: var(--ink-muted); }
+
+.decomp-table {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-collapse: collapse;
+  margin: 10px 0;
+  width: 100%;
+}
+
+.decomp-table th, .decomp-table td {
+  border: 1px solid var(--rule);
+  padding: 3px 6px;
+  text-align: left;
+}
+
+.decomp-table th { color: var(--ink-muted); font-weight: normal; width: 34%; }
+
+.exact-table {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-collapse: collapse;
+  margin: 10px 0;
+  width: 100%;
+}
+
+.exact-table th, .exact-table td {
+  border: 1px solid var(--rule);
+  padding: 3px 6px;
+  text-align: left;
+}
+
+.exact-table th { color: var(--ink-muted); font-weight: normal; width: 34%; }
+
+.special-strip {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.special-cell {
+  border: 1px solid var(--rule);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--paper-edge);
+  cursor: pointer;
+}
+
+.special-cell:hover { border-color: var(--accent); }
+
+.comparator {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.comparator table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+.comparator th, .comparator td { border: 1px solid var(--rule); padding: 3px 6px; text-align: left; }
+.comparator th { color: var(--ink-muted); font-weight: normal; }
+
+.aha {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin: 10px 0;
+}

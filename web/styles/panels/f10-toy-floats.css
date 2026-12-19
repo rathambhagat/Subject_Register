@@ -1,0 +1,77 @@
+/* F-10 Toy Float Formats panel specifics (satellite) */
+
+.toy-intro {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.toy-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.toy-bitrow {
+  margin: 10px 0;
+}
+
+.toy-decomp {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+}
+
+.toy-decomp th, .toy-decomp td {
+  border: 1px solid var(--rule);
+  padding: 3px 6px;
+  text-align: left;
+}
+
+.toy-decomp th { color: var(--ink-muted); font-weight: normal; width: 30%; }
+
+.number-line {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  height: 24px;
+  position: relative;
+  margin: 14px 0;
+}
+
+.number-line .track {
+  position: absolute;
+  left: 0; right: 0; top: 6px; bottom: 6px;
+  border-top: 1px solid var(--rule);
+}
+
+.number-line .tick {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+.number-line .tick.label { font-size: 10px; color: var(--ink-muted); }
+
+.number-line .marker {
+  position: absolute;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--accent);
+  background: var(--paper);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.smooth-note {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}

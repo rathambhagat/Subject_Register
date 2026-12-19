@@ -1,0 +1,57 @@
+/* F-06 Integer Encodings panel specifics */
+
+.weight-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 6px 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.bars {
+  display: flex;
+  gap: 16px;
+  margin: 14px 0;
+  align-items: flex-end;
+  min-height: 120px;
+}
+
+.bar {
+  width: 14px;
+  border-top: 1px solid var(--ink);
+  margin-bottom: 2px;
+}
+
+.bar.left { transform: scaleX(-1); transform-origin: bottom; }
+.bar.grey { border-top-color: var(--ink-muted); }
+.bar.accent { border-top-color: var(--accent); }
+
+.bar-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.range {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+.shortcut {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-top: 10px;
+}

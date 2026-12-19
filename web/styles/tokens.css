@@ -1,0 +1,48 @@
+/* Design tokens — "The Laboratory Ledger" (specs/01-design-system.md §1).
+   Every visual decision derives from these tokens. No other colors. */
+
+:root {
+  /* Color */
+  --paper: #F6F2E9;
+  --paper-edge: #EFE9DB;
+  --paper-dark: #232320;
+  --ink: #24211C;
+  --ink-muted: #6B6557;
+  --rule: #D6CFC0;
+  --accent: #A8442B;
+  --signal: #2F4F45;
+
+  /* Typography */
+  --font-serif: "Iowan Old Style", "Charter", "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "Berkeley Mono", ui-monospace, monospace;
+
+  /* Geometry */
+  --radius: 0px;
+  --shadow: none;
+
+  /* Spacing (8px base; only 4/8/12/16/24/32/48/64/96 allowed) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+}
+
+/* Base surface applied to the document. */
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.55;
+}
